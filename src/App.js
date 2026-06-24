@@ -4,6 +4,7 @@ export default function App() {
   const [users, setUsers] = useState([]);
   const [loading, setLoading] = useState(false);
   const [sort, setSort] = useState();
+  const [genderFilter, setGenderFilter] = useState("all");
   const [currentPage, setCurrentPage] = useState(1);
   const userPerPage = 6;
   const fetchUser = async () => {
@@ -22,25 +23,48 @@ export default function App() {
   useEffect(() => {
     fetchUser();
   }, []);
+  // Filter Users
+  let filteredUsers =
+    genderFilter === "all"
+      ? users
+      : users.filter((user) => user.gender === genderFilter);
 
+  let sortedUsers = [...filteredUsers];
+
+  if (sort === "asc") {
+    sortedUsers.sort((a, b) => a.firstName.localeCompare(b.firstName));
+  }
+
+  if (sort === "desc") {
+    sortedUsers.sort((a, b) => b.firstName.localeCompare(a.firstName));
+  }
   let lastUserindex = currentPage * userPerPage;
   let firstUserindex = lastUserindex - userPerPage;
-  const currentUsers = users.slice(firstUserindex, lastUserindex);
-  const totalPages = Math.ceil(users.length / userPerPage);
+  const currentUsers = sortedUsers.slice(firstUserindex, lastUserindex);
+  const totalPages = Math.ceil(sortedUsers.length / userPerPage);
   return (
     <>
       {loading ? (
         <h2>Your data is loading...</h2>
       ) : (
         <div className="users">
+          <h2 className="heading">User List</h2>
           <div className="topbar">
-            <select name="sort" id="sort">
-              <option value="asc">Sort A to Z</option>
-              <option value="Dsc">Sort Z to A</option>
+            <select value={sort} onChange={(e) => setSort(e.target.value)}>
+              <option value="">Sort</option>
+              <option value="asc">A to Z</option>
+              <option value="desc">Z to A</option>
             </select>
-            <select name="filter" id="filter">
-              <option value="Male">Male</option>
-              <option value="Female">Female</option>
+            <select
+              value={genderFilter}
+              onChange={(e) => {
+                setGenderFilter(e.target.value);
+                setCurrentPage(1);
+              }}
+            >
+              <option value="all">All</option>
+              <option value="male">Male</option>
+              <option value="female">Female</option>
             </select>
           </div>
           <div className="users-container">

@@ -10,7 +10,9 @@ body {
   font-family: Arial, Helvetica, sans-serif;
   padding: 30px;
 }
-
+.heading {
+  margin-bottom: 20px;
+}
 .topbar {
   margin-bottom: 20px;
   display: flex;
@@ -81,4 +83,27 @@ body {
   padding: 8px 12px;
   border-radius: 8px;
   color: #4f46e5;
+}
+/* Pagination */
+.pagination {
+  margin-top: 20px;
+}
+.pagination button {
+  margin: 5px;
+  padding: 5px 10px;
+  background-color: #222;
+  border: none;
+  color: #fff;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.18);
+  border-radius: 10px;
+  transition: 300ms;
+  cursor: pointer;
+}
+.pagination button:hover {
+  transform: scale(1.2);
+}
+.active {
+  background-color: transparent;
+  border: 1px solid #000;
+  color: #000;
 }
